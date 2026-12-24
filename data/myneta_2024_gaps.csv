@@ -1,0 +1,45 @@
+seat,myneta_sno,candidate_id,name,missing,check_at
+AMRITSAR,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=340
+AMRITSAR,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=340
+AMRITSAR,27,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=340
+ANANDPUR SAHIB,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=344
+ANANDPUR SAHIB,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=344
+ANANDPUR SAHIB,27,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=344
+BATHINDA,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=349
+FARIDKOT (SC),9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=347
+FARIDKOT (SC),18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=347
+FATEHGARH SAHIB (SC),9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=346
+FIROZPUR,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=348
+FIROZPUR,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=348
+FIROZPUR,27,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=348
+GURDASPUR,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=339
+GURDASPUR,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=339
+HOSHIARPUR (SC),9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=343
+JALANDHAR (SC),9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=342
+JALANDHAR (SC),18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=342
+KHADOOR SAHIB,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=341
+KHADOOR SAHIB,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=341
+LUDHIANA,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=345
+LUDHIANA,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=345
+LUDHIANA,27,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=345
+LUDHIANA,36,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=345
+PATIALA,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=351
+PATIALA,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=351
+SANGRUR,9,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=350
+SANGRUR,18,,,whole row,https://www.myneta.info/LokSabha2024/index.php?action=show_candidates&constituency_id=350
+BATHINDA,15,8944,Pala Ram,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=8944
+BATHINDA,15,8944,Pala Ram,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=8944
+FARIDKOT (SC),27,9256,Sarabjeet Singh Khalsa,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9256
+FARIDKOT (SC),27,9256,Sarabjeet Singh Khalsa,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9256
+FATEHGARH SAHIB (SC),12,8868,Prem Singh Mohanpur,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=8868
+FATEHGARH SAHIB (SC),12,8868,Prem Singh Mohanpur,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=8868
+FIROZPUR,15,9264,Jasakaran Singh Sidhu,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9264
+FIROZPUR,15,9264,Jasakaran Singh Sidhu,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9264
+FIROZPUR,24,9268,Sahil Monga,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9268
+FIROZPUR,24,9268,Sahil Monga,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9268
+LUDHIANA,3,9177,Amritpal Singh,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9177
+LUDHIANA,3,9177,Amritpal Singh,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9177
+LUDHIANA,39,9178,Shivam Yadav,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9178
+LUDHIANA,39,9178,Shivam Yadav,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9178
+PATIALA,3,9298,Binder Kaur,total_assets,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9298
+PATIALA,3,9298,Binder Kaur,liabilities,https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=9298
