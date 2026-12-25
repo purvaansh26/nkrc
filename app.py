@@ -106,8 +106,8 @@ def bar(value, ref):
 @st.cache_data(ttl=600)
 def load_candidates():
     res = (sb.table("candidacies")
-           .select("candidacy_id, total_votes, result, age_at_nomination, myneta_url, "
-                   "people(full_name), parties(name, abbreviation, is_independent), "
+                .select("candidacy_id, total_votes, result, age_at_nomination, myneta_url, "
+                   "people(full_name), parties(name, abbreviation, is_independent, recognition_punjab), "
                    "affidavits(total_assets, total_liabilities, education_level, criminal_cases_declared), "
                    "contests(poll_date, electors, nota_votes, constituencies(constituency_name, reserved_category)), "
                    "terms(context_note, context_source, "
@@ -129,6 +129,7 @@ def load_candidates():
             "name": one(c["people"]).get("full_name"),
             "party": party.get("name"),
             "party_abbrev": party.get("abbreviation"),
+            "recognition": party.get("recognition_punjab"),
             "age": c["age_at_nomination"],
             "education": aff.get("education_level"),
             "assets": aff.get("total_assets"),
@@ -353,31 +354,44 @@ with tab_cand:
                                  help="Off by default: before polling day, a voter could see the affidavits "
                                       "but not the result.")
 
-        table = pd.DataFrame({
-            "Candidate": sc["name"],
-            "Party": sc.party,
-            "Age": sc.age,
-            "Education": sc.education,
-            "Assets (₹ crore)": sc.assets / 1e7,
-            "Liabilities (₹ crore)": sc.liabilities / 1e7,
-            "Criminal cases": sc.cases,
-        })
-        if show_results:
-            table["Votes"] = sc.votes
-            table["Vote share (%)"] = sc.vote_share
-            table["Now MP"] = sc.is_mp.map({True: "Yes", False: ""})
-        st.dataframe(
-            table, hide_index=True, use_container_width=True, height=35 * (len(table) + 1) + 3,
-            column_config={
-                "Candidate": st.column_config.TextColumn(width="medium"),
-                "Party": st.column_config.TextColumn(width="medium"),
-                "Age": st.column_config.NumberColumn(width="small"),
-                "Assets (₹ crore)": st.column_config.NumberColumn(format="%.2f"),
-                "Liabilities (₹ crore)": st.column_config.NumberColumn(format="%.2f"),
-                "Vote share (%)": st.column_config.NumberColumn(format="%.2f"),
-            },
-        )
-        st.caption("Click a column header to sort. Criminal cases are what each candidate declared in their "
+        def seat_table(rows):
+            table = pd.DataFrame({
+                "Candidate": rows["name"],
+                "Party": rows.party,
+                "Age": rows.age,
+                "Education": rows.education,
+                "Assets (₹ crore)": rows.assets / 1e7,
+                "Liabilities (₹ crore)": rows.liabilities / 1e7,
+                "Criminal cases": rows.cases,
+            })
+            if show_results:
+                table["Votes"] = rows.votes
+                table["Vote share (%)"] = rows.vote_share
+                table["Now MP"] = rows.is_mp.map({True: "Yes", False: ""})
+            st.dataframe(
+                table, hide_index=True, width="stretch", height=35 * (len(table) + 1) + 3,
+                column_config={
+                    "Candidate": st.column_config.TextColumn(width="medium"),
+                    "Party": st.column_config.TextColumn(width="medium"),
+                    "Age": st.column_config.NumberColumn(width="small"),
+                    "Assets (₹ crore)": st.column_config.NumberColumn(format="%.2f"),
+                    "Liabilities (₹ crore)": st.column_config.NumberColumn(format="%.2f"),
+                    "Vote share (%)": st.column_config.NumberColumn(format="%.2f"),
+                },
+            )
+
+        # Grouped by the party's legal status with the Election Commission, not by votes,
+        # so the grouping is the same before and after polling day.
+        main = sc[sc.recognition.isin(["national", "state"])]
+        rest = sc[~sc.recognition.isin(["national", "state"])]
+        st.markdown("**Recognised parties** (national parties, and state parties recognised in Punjab)")
+        seat_table(main)
+        n_other = (rest.recognition == "other").sum()
+        with st.expander(f"Other registered parties ({n_other}) and independents ({len(rest) - n_other})"):
+            seat_table(rest)
+        st.caption("Groups follow each party's status with the Election Commission of India "
+                   "(Notifications 56/25/2024/PPS-II NP and SP, 23 March 2024), not votes or popularity. "
+                   "Click a column header to sort. Criminal cases are what each candidate declared in their "
                    "sworn affidavit; they can include pending cases, which are allegations no court has decided, "
                    "not convictions. Sources: candidates' affidavits via MyNeta/ADR; "
                    "results from ECI Statistical Report 33.")
@@ -455,7 +469,7 @@ with tab_mp:
             layers.append(alt.Chart(pd.DataFrame({"m": [meds[key]]})).mark_rule(
                 color="#b8860b", strokeDash=[4, 3]).encode(x="m:Q"))
         st.altair_chart(alt.layer(*layers).properties(height=34 * len(plot) + 40),
-                        use_container_width=True)
+                        width="stretch")
         unit = "%" if key == "attendance_pct" else ""
         st.caption(f"Dark dots are the seats you picked. The dashed line is the Punjab median "
                    f"({fmt(meds[key], unit)}). A diamond means the MP has a context note: open their card "
@@ -469,7 +483,7 @@ with tab_mp:
         st.dataframe(
             view[["Seat", "MP", "Party", "attendance_pct", "debates_participated",
                   "questions_total", "Context"]],
-            hide_index=True, use_container_width=True, height=35 * (len(view) + 1) + 3,
+            hide_index=True, width="stretch", height=35 * (len(view) + 1) + 3,
             column_config={
                 "attendance_pct": st.column_config.ProgressColumn(
                     "Attendance", min_value=0, max_value=100, format="%.0f%%"),
@@ -481,5 +495,6 @@ with tab_mp:
 st.markdown("<p class='page-foot'>\"not collected\" means we don't have a sourced figure yet. It does not mean zero. "
             "\"Not applicable\" means the measure doesn't apply to that candidate. "
             "MP photos: official Lok Sabha member profiles (sansad.in). "
-            f"{PHOTO_CREDIT}</p>",
+            f"{"Background photo: Ministry of Parliamentary Affairs, Government of India, via Wikimedia Commons "
+                "(Government Open Data License - India)"}</p>",
             unsafe_allow_html=True)
