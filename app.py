@@ -11,8 +11,8 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 load_dotenv()
-sb = url = os.environ.get("SUPABASE_URL") or st.secrets["SUPABASE_URL"]
-key = os.environ.get("SUPABASE_ANON_KEY") or st.secrets["SUPABASE_ANON_KEY"]
+sb = url = os.environ.get("https://ltfwfawrttktgrcoyfxa.supabase.co") or st.secrets["https://ltfwfawrttktgrcoyfxa.supabase.co"]
+key = os.environ.get("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0ZndmYXdydHRrdGdyY295ZnhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NjE2MzgsImV4cCI6MjEwMjAzNzYzOH0.6_jjul9jEJp67tFPr7xVX4rxYBsFYCraWMB0szfrlUM") or st.secrets["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0ZndmYXdydHRrdGdyY295ZnhhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY0NjE2MzgsImV4cCI6MjEwMjAzNzYzOH0.6_jjul9jEJp67tFPr7xVX4rxYBsFYCraWMB0szfrlUM"]
 sb = create_client(url, key)
 
 st.set_page_config(page_title="Netaji ka Report Card", layout="wide")
