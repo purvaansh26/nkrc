@@ -22,6 +22,7 @@ for row in pages.itertuples():
         })
 
 df=pd.DataFrame(chunks)
+df = df.drop_duplicates(subset="text", keep="first").reset_index(drop=True)
 df.to_csv("data/manifesto_chunks.csv", index=False, encoding="utf-8")
 
 
